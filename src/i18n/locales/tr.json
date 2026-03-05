@@ -1,0 +1,479 @@
+{
+  "app": {
+    "name": "ERP Sistemi",
+    "subtitle": "Ürün Yönetimi",
+    "loading": "Yükleniyor..."
+  },
+  "nav": {
+    "dashboard": "Ana Sayfa",
+    "products": "Ürünler",
+    "productTypes": "Ürün Tipleri",
+    "categories": "Kategoriler",
+    "inventory": "Envanter",
+    "orders": "Siparişler",
+    "customers": "Müşteriler",
+    "reports": "Raporlar",
+    "admin": "Şirket Yönetimi"
+  },
+  "auth": {
+    "login": {
+      "title": "Tekrar hoş geldiniz!",
+      "subtitle": "Şirket panelinize erişmek için giriş yapın",
+      "email": "E-posta Adresi",
+      "emailPlaceholder": "siz@sirket.com",
+      "password": "Şifre",
+      "passwordPlaceholder": "••••••••",
+      "rememberMe": "Beni hatırla",
+      "forgotPassword": "Şifremi unuttum?",
+      "signIn": "Giriş Yap",
+      "noAccount": "Hesabınız yok mu?",
+      "createAccount": "Hesap oluştur",
+      "demoCredentials": "Demo: demo@company.com / password"
+    },
+    "signup": {
+      "title": "Hesap Oluştur",
+      "subtitle": "14 günlük ücretsiz deneme başlatın. Kredi kartı gerekmez.",
+      "step1": "Kişisel Bilgiler",
+      "step2": "Güvenlik",
+      "step3": "Şirket",
+      "firstName": "Ad",
+      "firstNamePlaceholder": "Ahmet",
+      "lastName": "Soyad",
+      "lastNamePlaceholder": "Yılmaz",
+      "email": "E-posta Adresi",
+      "emailPlaceholder": "siz@sirket.com",
+      "password": "Şifre",
+      "passwordHint": "En az 8 karakter, rakam ve sembol kullanın",
+      "confirmPassword": "Şifreyi Onayla",
+      "companyName": "Şirket Adı",
+      "companyNamePlaceholder": "Acme Şirketi",
+      "companyNote": "Şirket sahibi olarak tam yönetici erişimiyle kaydolacaksınız.",
+      "continue": "Devam Et",
+      "back": "Geri",
+      "createAccount": "Hesap Oluştur",
+      "hasAccount": "Zaten hesabınız var mı?",
+      "signIn": "Giriş yap"
+    }
+  },
+  "companyAdmin": {
+    "title": "Şirket Yönetimi",
+    "subtitle": "Şirket ayarlarınızı ve ekibinizi yönetin",
+    "tabs": {
+      "company": "Şirket Bilgileri",
+      "subscription": "Abonelik",
+      "users": "Ekip Üyeleri",
+      "security": "Güvenlik"
+    },
+    "companyInfo": {
+      "title": "Şirket Bilgileri",
+      "description": "Şirket bilgilerinizi yönetin",
+      "edit": "Düzenle",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "companyName": "Şirket Adı",
+      "industry": "Sektör",
+      "taxNumber": "Vergi Numarası",
+      "address": "Adres",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "website": "Web Sitesi"
+    },
+    "subscription": {
+      "title": "Abonelik",
+      "description": "Planınızı ve faturalandırmayı yönetin",
+      "currentPlan": "Mevcut Plan",
+      "renewsOn": "Yenileme tarihi",
+      "active": "Aktif",
+      "upgrade": "Yükselt",
+      "contactSales": "Satışla İletişime Geç",
+      "perMonth": "/ay"
+    },
+    "users": {
+      "title": "Ekip Üyeleri",
+      "description": "Kullanıcıları ve izinleri yönetin",
+      "inviteUser": "Kullanıcı Davet Et",
+      "role": "Rol",
+      "status": "Durum",
+      "owner": "Sahip",
+      "admin": "Yönetici",
+      "user": "Kullanıcı",
+      "active": "Aktif",
+      "pending": "Beklemede"
+    },
+    "security": {
+      "title": "Güvenlik",
+      "description": "Hesap güvenliğinizi yönetin",
+      "twoFactor": "İki Faktörlü Doğrulama",
+      "twoFactorDesc": "Ekstra güvenlik katmanı ekleyin",
+      "enable": "Etkinleştir",
+      "loginNotifications": "Giriş Bildirimleri",
+      "loginNotificationsDesc": "Yeni girişlerde bildirim alın",
+      "activeSessions": "Aktif Oturumlar",
+      "activeSessionsDesc": "Aktif cihazlarınızı yönetin",
+      "viewAll": "Tümünü Gör"
+    },
+    "stats": {
+      "products": "Ürünler",
+      "teamMembers": "Ekip Üyeleri",
+      "storageUsed": "Kullanılan Depolama",
+      "apiCalls": "API Çağrıları"
+    }
+  },
+  "common": {
+    "search": "Ara",
+    "searchPlaceholder": "Ürün ara...",
+    "globalSearch": "Genel arama...",
+    "filter": "Filtrele",
+    "sort": "Sırala",
+    "all": "Tümü",
+    "allTypes": "Tüm Tipler",
+    "allCategories": "Tüm Kategoriler",
+    "allStatus": "Tüm Durumlar",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "create": "Oluştur",
+    "update": "Güncelle",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "view": "Görüntüle",
+    "configure": "Yapılandır",
+    "close": "Kapat",
+    "confirm": "Onayla",
+    "yes": "Evet",
+    "no": "Hayır",
+    "back": "Geri",
+    "next": "İleri",
+    "previous": "Önceki",
+    "showing": "Gösteriliyor",
+    "of": "/",
+    "items": "öğe",
+    "noResults": "Sonuç bulunamadı",
+    "tryAgain": "Arama veya filtrelerinizi ayarlamayı deneyin",
+    "required": "Zorunlu",
+    "optional": "İsteğe Bağlı"
+  },
+  "dashboard": {
+    "title": "Ana Sayfa",
+    "welcome": "Tekrar hoş geldiniz! İşte ürünlerinizin durumu.",
+    "kpi": {
+      "totalProducts": "Toplam Ürün",
+      "productTypes": "Ürün Tipi",
+      "draftProducts": "Taslak Ürün",
+      "totalValue": "Toplam Envanter Değeri",
+      "fromLastMonth": "geçen aydan",
+      "newThisMonth": "bu ay yeni",
+      "pendingReview": "inceleme bekliyor"
+    },
+    "quickActions": "Hızlı İşlemler",
+    "recentProducts": "Son Ürünler",
+    "recentProductsDesc": "Kataloğunuza eklenen son ürünler",
+    "viewAll": "Tümünü Gör",
+    "actions": {
+      "createProduct": "Ürün Oluştur",
+      "createProductDesc": "Kataloğunuza yeni ürün ekleyin",
+      "viewProducts": "Tüm Ürünleri Gör",
+      "viewProductsDesc": "Ürün listenizi görüntüleyin ve yönetin",
+      "manageTypes": "Tipleri Yönet",
+      "manageTypesDesc": "Ürün tiplerini ve özelliklerini yapılandırın"
+    }
+  },
+  "products": {
+    "title": "Ürünler",
+    "subtitle": "Ürün kataloğunuzu yönetin",
+    "newProduct": "Yeni Ürün",
+    "editProduct": "Ürün Düzenle",
+    "createProduct": "Ürün Oluştur",
+    "updateProduct": "Ürün Güncelle",
+    "deleteProduct": "Ürün Sil",
+    "deleteConfirm": "Silmek istediğinize emin misiniz",
+    "deleteWarning": "Bu işlem geri alınamaz.",
+    "table": {
+      "sku": "SKU",
+      "productName": "Ürün Adı",
+      "type": "Tip",
+      "category": "Kategori",
+      "unit": "Birim",
+      "salePrice": "Satış Fiyatı",
+      "status": "Durum",
+      "actions": "İşlemler"
+    },
+    "form": {
+      "productName": "Ürün Adı",
+      "productNamePlaceholder": "Ürün adını girin",
+      "sku": "SKU",
+      "skuPlaceholder": "Otomatik oluşturulur",
+      "price": "Satış Fiyatı",
+      "pricePlaceholder": "0,00",
+      "type": "Ürün Tipi",
+      "category": "Kategori",
+      "unit": "Birim",
+      "status": "Durum",
+      "selectType": "Tip seçin",
+      "selectCategory": "Kategori seçin",
+      "selectUnit": "Birim seçin",
+      "selectStatus": "Durum seçin"
+    },
+    "status": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "inactive": "Pasif"
+    },
+    "units": {
+      "piece": "Adet",
+      "box": "Kutu",
+      "bag": "Poşet",
+      "bottle": "Şişe",
+      "kg": "Kg"
+    },
+    "empty": {
+      "title": "Ürün bulunamadı",
+      "description": "Başlamak için ilk ürününüzü oluşturun",
+      "button": "Ürün Oluştur"
+    },
+    "sortOptions": {
+      "nameAsc": "İsim A-Z",
+      "nameDesc": "İsim Z-A",
+      "priceAsc": "Fiyat Düşük-Yüksek",
+      "priceDesc": "Fiyat Yüksek-Düşük",
+      "newest": "En Yeni"
+    },
+    "success": {
+      "created": "Ürün başarıyla oluşturuldu!",
+      "updated": "Ürün başarıyla güncellendi!",
+      "deleted": "Ürün silindi!"
+    }
+  },
+  "productTypes": {
+    "title": "Ürün Tipleri",
+    "subtitle": "Ürün tiplerini ve özelliklerini yönetin",
+    "newType": "Yeni Tip",
+    "createType": "Tip Oluştur",
+    "editType": "Tip Düzenle",
+    "updateType": "Tip Güncelle",
+    "deleteType": "Ürün Tipi Sil",
+    "deleteConfirm": "Silmek istediğinize emin misiniz",
+    "attributes": "Özellikler",
+    "attributeCount": "özellik",
+    "requiredCount": "zorunlu",
+    "form": {
+      "typeName": "Tip Adı",
+      "typeNamePlaceholder": "örn., Elektronik",
+      "description": "Açıklama",
+      "descriptionPlaceholder": "Bu ürün tipini açıklayın...",
+      "themeColor": "Tema Rengi",
+      "attributeName": "Özellik adı",
+      "attributeType": "Özellik Tipi",
+      "requiredField": "Zorunlu alan",
+      "addAttribute": "Özellik Ekle"
+    },
+    "attributeTypes": {
+      "string": "Metin",
+      "number": "Sayı",
+      "date": "Tarih",
+      "boolean": "Evet/Hayır",
+      "select": "Seçim"
+    },
+    "empty": {
+      "title": "Henüz ürün tipi yok",
+      "description": "Başlamak için ilk ürün tipinizi oluşturun",
+      "button": "Tip Oluştur"
+    },
+    "success": {
+      "created": "Ürün tipi başarıyla oluşturuldu!",
+      "updated": "Ürün tipi başarıyla güncellendi!",
+      "deleted": "Ürün tipi silindi!"
+    }
+  },
+  "admin": {
+    "title": "Yönetim Paneli",
+    "subtitle": "Sistem genel görünümü ve detaylı istatistikler",
+    "stats": {
+      "overview": "Genel Bakış",
+      "users": "Kullanıcılar",
+      "companies": "Şirketler",
+      "activity": "Aktivite",
+      "systemHealth": "Sistem Sağlığı"
+    },
+    "cards": {
+      "totalUsers": "Toplam Kullanıcı",
+      "activeUsers": "Aktif Kullanıcı",
+      "totalCompanies": "Toplam Şirket",
+      "systemUptime": "Sistem Çalışma Süresi",
+      "apiCalls": "Bugünkü API Çağrıları",
+      "storageUsed": "Kullanılan Depolama"
+    },
+    "charts": {
+      "productGrowth": "Ürün Büyümesi",
+      "salesOverview": "Satış Genel Bakış",
+      "userActivity": "Kullanıcı Aktivitesi",
+      "categoryDistribution": "Kategori Dağılımı"
+    },
+    "recentActivity": {
+      "title": "Son Aktiviteler",
+      "userCreated": "Kullanıcı oluşturuldu",
+      "productAdded": "Ürün eklendi",
+      "productUpdated": "Ürün güncellendi",
+      "productDeleted": "Ürün silindi",
+      "typeCreated": "Ürün tipi oluşturuldu",
+      "login": "Kullanıcı giriş yaptı"
+    },
+    "table": {
+      "user": "Kullanıcı",
+      "action": "İşlem",
+      "entity": "Varlık",
+      "date": "Tarih",
+      "status": "Durum"
+    }
+  },
+  "user": {
+    "profile": "Profil",
+    "name": "John Doe",
+    "role": "Yönetici",
+    "online": "Çevrimiçi",
+    "logout": "Çıkış Yap",
+    "notifications": "Bildirimler"
+  },
+  "company": {
+    "selected": "Seçili Şirket",
+    "select": "Şirket Seç"
+  },
+  "theme": {
+    "light": "Açık Tema",
+    "dark": "Koyu Tema",
+    "toggle": "Temayı Değiştir"
+  },
+  "language": {
+    "select": "Dil Seçin",
+    "turkish": "Türkçe",
+    "english": "English"
+  },
+  "errors": {
+    "required": "Bu alan zorunludur",
+    "invalidNumber": "Lütfen geçerli bir sayı girin",
+    "somethingWrong": "Bir şeyler yanlış gitti",
+    "invalidEmail": "Lütfen geçerli bir e-posta girin",
+    "passwordLength": "Şifre en az 8 karakter olmalıdır",
+    "passwordMatch": "Şifreler eşleşmiyor",
+    "emailExists": "Bu e-posta zaten kayıtlı"
+  },
+  "categories": {
+    "title": "Kategoriler",
+    "subtitle": "Ürünleri kategorilere göre düzenleyin",
+    "newCategory": "Yeni Kategori",
+    "totalCategories": "Toplam Kategori",
+    "totalProducts": "Toplam Ürün",
+    "products": "ürün",
+    "items": {
+      "clothing": "Giyim",
+      "grocery": "Market",
+      "accessories": "Aksesuar",
+      "beverages": "İçecek",
+      "audio": "Ses",
+      "home": "Ev"
+    }
+  },
+  "inventory": {
+    "title": "Envanter",
+    "subtitle": "Stok seviyelerinizi takip edin ve yönetin",
+    "searchPlaceholder": "Envanterde ara...",
+    "lowStock": "Düşük Stok",
+    "inStock": "Stokta",
+    "stats": {
+      "totalItems": "Toplam Ürün",
+      "totalStock": "Toplam Stok",
+      "totalValue": "Toplam Değer",
+      "lowStock": "Düşük Stok"
+    },
+    "sort": {
+      "name": "İsim",
+      "stock": "Stok",
+      "value": "Değer"
+    },
+    "table": {
+      "product": "Ürün",
+      "sku": "SKU",
+      "stock": "Stok",
+      "price": "Fiyat",
+      "value": "Değer",
+      "status": "Durum"
+    }
+  },
+  "orders": {
+    "title": "Siparişler",
+    "subtitle": "Siparişlerinizi yönetin ve takip edin",
+    "searchPlaceholder": "Sipariş ara...",
+    "stats": {
+      "totalOrders": "Toplam Sipariş",
+      "totalRevenue": "Toplam Gelir",
+      "pending": "Beklemede",
+      "inTransit": "Yolda"
+    },
+    "filter": {
+      "all": "Tümü",
+      "pending": "Beklemede",
+      "confirmed": "Onaylandı",
+      "shipped": "Kargoda",
+      "delivered": "Teslim Edildi",
+      "cancelled": "İptal"
+    },
+    "status": {
+      "pending": "Beklemede",
+      "confirmed": "Onaylandı",
+      "shipped": "Kargoda",
+      "delivered": "Teslim Edildi",
+      "cancelled": "İptal Edildi"
+    },
+    "table": {
+      "orderNo": "Sipariş No",
+      "customer": "Müşteri",
+      "items": "Ürün",
+      "total": "Toplam",
+      "status": "Durum",
+      "date": "Tarih"
+    }
+  },
+  "customers": {
+    "title": "Müşteriler",
+    "subtitle": "Müşteri ilişkilerinizi yönetin",
+    "addCustomer": "Müşteri Ekle",
+    "searchPlaceholder": "Müşteri ara...",
+    "orders": "sipariş",
+    "stats": {
+      "total": "Toplam Müşteri",
+      "active": "Aktif",
+      "revenue": "Toplam Gelir"
+    },
+    "status": {
+      "active": "Aktif",
+      "inactive": "Pasif"
+    }
+  },
+  "reports": {
+    "title": "Raporlar",
+    "subtitle": "İşletme performansınızı analiz edin",
+    "stats": {
+      "revenue": "Toplam Gelir",
+      "orders": "Toplam Sipariş",
+      "products": "Ürünler",
+      "customers": "Müşteriler"
+    },
+    "charts": {
+      "revenueOverview": "Gelir Özeti",
+      "last6Months": "Son 6 aylık performans",
+      "categoryBreakdown": "Kategori Dağılımı"
+    },
+    "months": {
+      "jan": "Oca",
+      "feb": "Şub",
+      "mar": "Mar",
+      "apr": "Nis",
+      "may": "May",
+      "jun": "Haz"
+    },
+    "productSummary": "Ürün Özeti",
+    "activeProducts": "Aktif Ürünler",
+    "draftProducts": "Taslak Ürünler",
+    "totalValue": "Toplam Değer",
+    "avgPrice": "Ortalama Fiyat"
+  }
+}

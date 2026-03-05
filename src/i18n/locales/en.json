@@ -1,0 +1,479 @@
+{
+  "app": {
+    "name": "ERP System",
+    "subtitle": "Product Management",
+    "loading": "Loading..."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "productTypes": "Product Types",
+    "categories": "Categories",
+    "inventory": "Inventory",
+    "orders": "Orders",
+    "customers": "Customers",
+    "reports": "Reports",
+    "admin": "Company Admin"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome back!",
+      "subtitle": "Sign in to access your company dashboard",
+      "email": "Email Address",
+      "emailPlaceholder": "you@company.com",
+      "password": "Password",
+      "passwordPlaceholder": "••••••••",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "signIn": "Sign In",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create account",
+      "demoCredentials": "Demo: demo@company.com / password"
+    },
+    "signup": {
+      "title": "Create Account",
+      "subtitle": "Start your 14-day free trial. No credit card required.",
+      "step1": "Personal Info",
+      "step2": "Security",
+      "step3": "Company",
+      "firstName": "First Name",
+      "firstNamePlaceholder": "John",
+      "lastName": "Last Name",
+      "lastNamePlaceholder": "Doe",
+      "email": "Email Address",
+      "emailPlaceholder": "you@company.com",
+      "password": "Password",
+      "passwordHint": "Use at least 8 characters with numbers and symbols",
+      "confirmPassword": "Confirm Password",
+      "companyName": "Company Name",
+      "companyNamePlaceholder": "Acme Corporation",
+      "companyNote": "You'll be registered as the company owner with full admin access.",
+      "continue": "Continue",
+      "back": "Back",
+      "createAccount": "Create Account",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in"
+    }
+  },
+  "companyAdmin": {
+    "title": "Company Admin",
+    "subtitle": "Manage your company settings and team",
+    "tabs": {
+      "company": "Company Info",
+      "subscription": "Subscription",
+      "users": "Team Members",
+      "security": "Security"
+    },
+    "companyInfo": {
+      "title": "Company Information",
+      "description": "Manage your company details",
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "companyName": "Company Name",
+      "industry": "Industry",
+      "taxNumber": "Tax Number",
+      "address": "Address",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website"
+    },
+    "subscription": {
+      "title": "Subscription",
+      "description": "Manage your plan and billing",
+      "currentPlan": "Current Plan",
+      "renewsOn": "Renews on",
+      "active": "Active",
+      "upgrade": "Upgrade",
+      "contactSales": "Contact Sales",
+      "perMonth": "/mo"
+    },
+    "users": {
+      "title": "Team Members",
+      "description": "Manage users and permissions",
+      "inviteUser": "Invite User",
+      "role": "Role",
+      "status": "Status",
+      "owner": "Owner",
+      "admin": "Admin",
+      "user": "User",
+      "active": "Active",
+      "pending": "Pending"
+    },
+    "security": {
+      "title": "Security",
+      "description": "Manage your account security",
+      "twoFactor": "Two-Factor Authentication",
+      "twoFactorDesc": "Add an extra layer of security",
+      "enable": "Enable",
+      "loginNotifications": "Login Notifications",
+      "loginNotificationsDesc": "Get notified of new logins",
+      "activeSessions": "Active Sessions",
+      "activeSessionsDesc": "Manage your active devices",
+      "viewAll": "View All"
+    },
+    "stats": {
+      "products": "Products",
+      "teamMembers": "Team Members",
+      "storageUsed": "Storage Used",
+      "apiCalls": "API Calls"
+    }
+  },
+  "common": {
+    "search": "Search",
+    "searchPlaceholder": "Search products...",
+    "globalSearch": "Global search...",
+    "filter": "Filter",
+    "sort": "Sort by",
+    "all": "All",
+    "allTypes": "All Types",
+    "allCategories": "All Categories",
+    "allStatus": "All Status",
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create",
+    "update": "Update",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "configure": "Configure",
+    "close": "Close",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "showing": "Showing",
+    "of": "of",
+    "items": "items",
+    "noResults": "No results found",
+    "tryAgain": "Try adjusting your search or filters",
+    "required": "Required",
+    "optional": "Optional"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back! Here's what's happening with your products.",
+    "kpi": {
+      "totalProducts": "Total Products",
+      "productTypes": "Product Types",
+      "draftProducts": "Draft Products",
+      "totalValue": "Total Inventory Value",
+      "fromLastMonth": "from last month",
+      "newThisMonth": "new this month",
+      "pendingReview": "pending review"
+    },
+    "quickActions": "Quick Actions",
+    "recentProducts": "Recent Products",
+    "recentProductsDesc": "Latest added products to your catalog",
+    "viewAll": "View All",
+    "actions": {
+      "createProduct": "Create Product",
+      "createProductDesc": "Add a new product to your catalog",
+      "viewProducts": "View All Products",
+      "viewProductsDesc": "Browse and manage your product list",
+      "manageTypes": "Manage Types",
+      "manageTypesDesc": "Configure product types and attributes"
+    }
+  },
+  "products": {
+    "title": "Products",
+    "subtitle": "Manage your product catalog",
+    "newProduct": "New Product",
+    "editProduct": "Edit Product",
+    "createProduct": "Create Product",
+    "updateProduct": "Update Product",
+    "deleteProduct": "Delete Product",
+    "deleteConfirm": "Are you sure you want to delete",
+    "deleteWarning": "This action cannot be undone.",
+    "table": {
+      "sku": "SKU",
+      "productName": "Product Name",
+      "type": "Type",
+      "category": "Category",
+      "unit": "Unit",
+      "salePrice": "Sale Price",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "form": {
+      "productName": "Product Name",
+      "productNamePlaceholder": "Enter product name",
+      "sku": "SKU",
+      "skuPlaceholder": "Auto-generated",
+      "price": "Sale Price",
+      "pricePlaceholder": "0.00",
+      "type": "Product Type",
+      "category": "Category",
+      "unit": "Unit",
+      "status": "Status",
+      "selectType": "Select type",
+      "selectCategory": "Select category",
+      "selectUnit": "Select unit",
+      "selectStatus": "Select status"
+    },
+    "status": {
+      "active": "Active",
+      "draft": "Draft",
+      "inactive": "Inactive"
+    },
+    "units": {
+      "piece": "Piece",
+      "box": "Box",
+      "bag": "Bag",
+      "bottle": "Bottle",
+      "kg": "Kg"
+    },
+    "empty": {
+      "title": "No products found",
+      "description": "Create your first product to get started",
+      "button": "Create Product"
+    },
+    "sortOptions": {
+      "nameAsc": "Name A-Z",
+      "nameDesc": "Name Z-A",
+      "priceAsc": "Price Low-High",
+      "priceDesc": "Price High-Low",
+      "newest": "Newest First"
+    },
+    "success": {
+      "created": "Product created successfully!",
+      "updated": "Product updated successfully!",
+      "deleted": "Product deleted!"
+    }
+  },
+  "productTypes": {
+    "title": "Product Types",
+    "subtitle": "Manage product types and their attributes",
+    "newType": "New Type",
+    "createType": "Create Type",
+    "editType": "Edit Type",
+    "updateType": "Update Type",
+    "deleteType": "Delete Product Type",
+    "deleteConfirm": "Are you sure you want to delete",
+    "attributes": "Attributes",
+    "attributeCount": "attributes",
+    "requiredCount": "required",
+    "form": {
+      "typeName": "Type Name",
+      "typeNamePlaceholder": "e.g., Electronics",
+      "description": "Description",
+      "descriptionPlaceholder": "Describe this product type...",
+      "themeColor": "Theme Color",
+      "attributeName": "Attribute name",
+      "attributeType": "Attribute Type",
+      "requiredField": "Required field",
+      "addAttribute": "Add Attribute"
+    },
+    "attributeTypes": {
+      "string": "Text",
+      "number": "Number",
+      "date": "Date",
+      "boolean": "Boolean",
+      "select": "Select"
+    },
+    "empty": {
+      "title": "No product types yet",
+      "description": "Create your first product type to get started",
+      "button": "Create Type"
+    },
+    "success": {
+      "created": "Product type created successfully!",
+      "updated": "Product type updated successfully!",
+      "deleted": "Product type deleted!"
+    }
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "subtitle": "System overview and detailed statistics",
+    "stats": {
+      "overview": "Overview",
+      "users": "Users",
+      "companies": "Companies",
+      "activity": "Activity",
+      "systemHealth": "System Health"
+    },
+    "cards": {
+      "totalUsers": "Total Users",
+      "activeUsers": "Active Users",
+      "totalCompanies": "Total Companies",
+      "systemUptime": "System Uptime",
+      "apiCalls": "API Calls Today",
+      "storageUsed": "Storage Used"
+    },
+    "charts": {
+      "productGrowth": "Product Growth",
+      "salesOverview": "Sales Overview",
+      "userActivity": "User Activity",
+      "categoryDistribution": "Category Distribution"
+    },
+    "recentActivity": {
+      "title": "Recent Activity",
+      "userCreated": "User created",
+      "productAdded": "Product added",
+      "productUpdated": "Product updated",
+      "productDeleted": "Product deleted",
+      "typeCreated": "Product type created",
+      "login": "User logged in"
+    },
+    "table": {
+      "user": "User",
+      "action": "Action",
+      "entity": "Entity",
+      "date": "Date",
+      "status": "Status"
+    }
+  },
+  "user": {
+    "profile": "Profile",
+    "name": "John Doe",
+    "role": "Admin",
+    "online": "Online",
+    "logout": "Logout",
+    "notifications": "Notifications"
+  },
+  "company": {
+    "selected": "Selected Company",
+    "select": "Select Company"
+  },
+  "theme": {
+    "light": "Light Mode",
+    "dark": "Dark Mode",
+    "toggle": "Toggle Theme"
+  },
+  "language": {
+    "select": "Select Language",
+    "turkish": "Türkçe",
+    "english": "English"
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidNumber": "Please enter a valid number",
+    "somethingWrong": "Something went wrong",
+    "invalidEmail": "Please enter a valid email",
+    "passwordLength": "Password must be at least 8 characters",
+    "passwordMatch": "Passwords do not match",
+    "emailExists": "Email already registered"
+  },
+  "categories": {
+    "title": "Categories",
+    "subtitle": "Organize products by category",
+    "newCategory": "New Category",
+    "totalCategories": "Total Categories",
+    "totalProducts": "Total Products",
+    "products": "products",
+    "items": {
+      "clothing": "Clothing",
+      "grocery": "Grocery",
+      "accessories": "Accessories",
+      "beverages": "Beverages",
+      "audio": "Audio",
+      "home": "Home"
+    }
+  },
+  "inventory": {
+    "title": "Inventory",
+    "subtitle": "Track and manage your stock levels",
+    "searchPlaceholder": "Search inventory...",
+    "lowStock": "Low Stock",
+    "inStock": "In Stock",
+    "stats": {
+      "totalItems": "Total Items",
+      "totalStock": "Total Stock",
+      "totalValue": "Total Value",
+      "lowStock": "Low Stock"
+    },
+    "sort": {
+      "name": "Name",
+      "stock": "Stock",
+      "value": "Value"
+    },
+    "table": {
+      "product": "Product",
+      "sku": "SKU",
+      "stock": "Stock",
+      "price": "Price",
+      "value": "Value",
+      "status": "Status"
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "Manage and track your orders",
+    "searchPlaceholder": "Search orders...",
+    "stats": {
+      "totalOrders": "Total Orders",
+      "totalRevenue": "Total Revenue",
+      "pending": "Pending",
+      "inTransit": "In Transit"
+    },
+    "filter": {
+      "all": "All",
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "table": {
+      "orderNo": "Order No",
+      "customer": "Customer",
+      "items": "Items",
+      "total": "Total",
+      "status": "Status",
+      "date": "Date"
+    }
+  },
+  "customers": {
+    "title": "Customers",
+    "subtitle": "Manage your customer relationships",
+    "addCustomer": "Add Customer",
+    "searchPlaceholder": "Search customers...",
+    "orders": "orders",
+    "stats": {
+      "total": "Total Customers",
+      "active": "Active",
+      "revenue": "Total Revenue"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Analyze your business performance",
+    "stats": {
+      "revenue": "Total Revenue",
+      "orders": "Total Orders",
+      "products": "Products",
+      "customers": "Customers"
+    },
+    "charts": {
+      "revenueOverview": "Revenue Overview",
+      "last6Months": "Last 6 months performance",
+      "categoryBreakdown": "Category Breakdown"
+    },
+    "months": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun"
+    },
+    "productSummary": "Product Summary",
+    "activeProducts": "Active Products",
+    "draftProducts": "Draft Products",
+    "totalValue": "Total Value",
+    "avgPrice": "Average Price"
+  }
+}
