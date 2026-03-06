@@ -1,15 +1,17 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
-import { 
-  Eye, 
-  EyeOff, 
-  Mail, 
-  Lock, 
-  ArrowRight, 
+import {
+  Eye,
+  EyeOff,
+  Mail,
+  Lock,
+  ArrowRight,
   Building2,
   Sparkles,
-  CheckCircle2
+  CheckCircle2,
+  Globe
 } from 'lucide-react';
 
 interface LoginProps {
@@ -18,7 +20,8 @@ interface LoginProps {
 
 export function Login({ onSwitchToSignup }: LoginProps) {
   const { login, isLoading } = useAuth();
-  
+  const { t, i18n } = useTranslation();
+
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -27,15 +30,22 @@ export function Login({ onSwitchToSignup }: LoginProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
+  const currentLang = i18n.language;
+
+  const toggleLanguage = () => {
+    const newLang = currentLang === 'tr' ? 'en' : 'tr';
+    i18n.changeLanguage(newLang);
+  };
+
   const validate = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = t('auth.login.emailRequired');
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email';
+      newErrors.email = t('auth.login.emailInvalid');
     }
     if (!formData.password) {
-      newErrors.password = 'Password is required';
+      newErrors.password = t('auth.login.passwordRequired');
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -48,15 +58,15 @@ export function Login({ onSwitchToSignup }: LoginProps) {
     try {
       await login({ email: formData.email, password: formData.password });
     } catch (error) {
-      setErrors({ general: 'Invalid email or password. Try demo@company.com / password' });
+      setErrors({ general: t('auth.login.invalidCredentials') });
     }
   };
 
   const features = [
-    'Product Management',
-    'Inventory Tracking',
-    'Real-time Analytics',
-    'Multi-user Support',
+    t('auth.login.feature1'),
+    t('auth.login.feature2'),
+    t('auth.login.feature3'),
+    t('auth.login.feature4'),
   ];
 
   return (
@@ -64,31 +74,52 @@ export function Login({ onSwitchToSignup }: LoginProps) {
       {/* Left Side - Form */}
       <div className="w-full lg:w-1/2 flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-12 bg-background">
         <div className="max-w-md w-full mx-auto">
-          {/* Logo */}
-          <div className="flex items-center gap-3 mb-8 animate-slide-in-up">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center shadow-lg shadow-primary-500/25">
-              <Building2 className="w-6 h-6 text-white" />
+          {/* Top Bar: Logo + Language Toggle */}
+          <div className="flex items-center justify-between mb-8 animate-slide-in-up">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center shadow-lg shadow-primary-500/25">
+                <Building2 className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-foreground">{t('app.name')}</h1>
+                <p className="text-sm text-muted-foreground">{t('app.subtitle')}</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">ERP System</h1>
-              <p className="text-sm text-muted-foreground">Product Management</p>
-            </div>
+
+            {/* Language Toggle */}
+            <button
+              onClick={toggleLanguage}
+              className={cn(
+                "flex items-center gap-2 px-3 py-2 rounded-xl",
+                "border border-border bg-card hover:bg-muted",
+                "text-sm font-medium text-foreground",
+                "transition-all duration-300 hover:shadow-md",
+                "animate-slide-in-up"
+              )}
+              style={{ animationDelay: '50ms' }}
+              title={t('language.select')}
+            >
+              <Globe className="w-4 h-4 text-primary-500" />
+              <span className="font-semibold">{currentLang === 'tr' ? 'TR' : 'EN'}</span>
+              <span className="text-muted-foreground">|</span>
+              <span className="text-muted-foreground hover:text-foreground">{currentLang === 'tr' ? 'EN' : 'TR'}</span>
+            </button>
           </div>
 
           {/* Welcome Text */}
           <div className="mb-8 animate-slide-in-up" style={{ animationDelay: '100ms' }}>
             <h2 className="text-3xl font-bold text-foreground mb-2">
-              Welcome back!
+              {t('auth.login.title')}
             </h2>
             <p className="text-muted-foreground">
-              Sign in to access your company dashboard
+              {t('auth.login.subtitle')}
             </p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email Field */}
-            <div 
+            <div
               className={cn(
                 "relative animate-slide-in-up",
                 focusedField === 'email' && "z-10"
@@ -96,7 +127,7 @@ export function Login({ onSwitchToSignup }: LoginProps) {
               style={{ animationDelay: '200ms' }}
             >
               <label className="block text-sm font-medium text-foreground mb-1.5">
-                Email Address
+                {t('auth.login.email')}
               </label>
               <div className={cn(
                 "relative group transition-all duration-300",
@@ -112,13 +143,13 @@ export function Login({ onSwitchToSignup }: LoginProps) {
                   onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                   onFocus={() => setFocusedField('email')}
                   onBlur={() => setFocusedField(null)}
-                  placeholder="you@company.com"
+                  placeholder={t('auth.login.emailPlaceholder')}
                   className={cn(
                     "w-full pl-12 pr-4 py-3.5 rounded-xl border bg-card text-foreground",
                     "placeholder:text-muted-foreground/50",
                     "focus:outline-none focus:ring-4 transition-all duration-300",
-                    errors.email 
-                      ? "border-red-300 focus:ring-red-500/10 focus:border-red-400" 
+                    errors.email
+                      ? "border-red-300 focus:ring-red-500/10 focus:border-red-400"
                       : "border-border focus:ring-primary-500/15 focus:border-primary-500"
                   )}
                 />
@@ -132,7 +163,7 @@ export function Login({ onSwitchToSignup }: LoginProps) {
             </div>
 
             {/* Password Field */}
-            <div 
+            <div
               className={cn(
                 "relative animate-slide-in-up",
                 focusedField === 'password' && "z-10"
@@ -140,7 +171,7 @@ export function Login({ onSwitchToSignup }: LoginProps) {
               style={{ animationDelay: '300ms' }}
             >
               <label className="block text-sm font-medium text-foreground mb-1.5">
-                Password
+                {t('auth.login.password')}
               </label>
               <div className={cn(
                 "relative group transition-all duration-300",
@@ -156,13 +187,13 @@ export function Login({ onSwitchToSignup }: LoginProps) {
                   onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))}
                   onFocus={() => setFocusedField('password')}
                   onBlur={() => setFocusedField(null)}
-                  placeholder="••••••••"
+                  placeholder={t('auth.login.passwordPlaceholder')}
                   className={cn(
                     "w-full pl-12 pr-12 py-3.5 rounded-xl border bg-card text-foreground",
                     "placeholder:text-muted-foreground/50",
                     "focus:outline-none focus:ring-4 transition-all duration-300",
-                    errors.password 
-                      ? "border-red-300 focus:ring-red-500/10 focus:border-red-400" 
+                    errors.password
+                      ? "border-red-300 focus:ring-red-500/10 focus:border-red-400"
                       : "border-border focus:ring-primary-500/15 focus:border-primary-500"
                   )}
                 />
@@ -184,24 +215,24 @@ export function Login({ onSwitchToSignup }: LoginProps) {
             </div>
 
             {/* Remember & Forgot */}
-            <div 
+            <div
               className="flex items-center justify-between animate-slide-in-up"
               style={{ animationDelay: '400ms' }}
             >
               <label className="flex items-center gap-2 cursor-pointer group">
-                <input 
-                  type="checkbox" 
+                <input
+                  type="checkbox"
                   className="w-4 h-4 rounded border-border text-primary-600 focus:ring-primary-500"
                 />
                 <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
-                  Remember me
+                  {t('auth.login.rememberMe')}
                 </span>
               </label>
-              <button 
+              <button
                 type="button"
                 className="text-sm text-primary-600 hover:text-primary-700 font-medium transition-colors"
               >
-                Forgot password?
+                {t('auth.login.forgotPassword')}
               </button>
             </div>
 
@@ -230,34 +261,34 @@ export function Login({ onSwitchToSignup }: LoginProps) {
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <>
-                  Sign In
+                  {t('auth.login.signIn')}
                   <ArrowRight className="w-5 h-5" />
                 </>
               )}
             </button>
 
             {/* Demo Credentials */}
-            <div 
+            <div
               className="p-4 rounded-xl bg-muted/50 border border-border animate-slide-in-up"
               style={{ animationDelay: '600ms' }}
             >
               <p className="text-xs text-muted-foreground text-center">
-                <span className="font-medium">Demo:</span> demo@company.com / password
+                <span className="font-medium">{t('auth.login.demoCredentials')}</span>
               </p>
             </div>
           </form>
 
           {/* Sign Up Link */}
-          <p 
+          <p
             className="mt-8 text-center text-muted-foreground animate-slide-in-up"
             style={{ animationDelay: '700ms' }}
           >
-            Don't have an account?{' '}
+            {t('auth.login.noAccount')}{' '}
             <button
               onClick={onSwitchToSignup}
               className="text-primary-600 hover:text-primary-700 font-semibold transition-colors"
             >
-              Create account
+              {t('auth.login.createAccount')}
             </button>
           </p>
         </div>
@@ -267,7 +298,7 @@ export function Login({ onSwitchToSignup }: LoginProps) {
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         {/* Background Gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-purple-800" />
-        
+
         {/* Animated Circles */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-white/10 blur-3xl animate-pulse" />
@@ -280,23 +311,23 @@ export function Login({ onSwitchToSignup }: LoginProps) {
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6">
               <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium">Modern ERP Solution</span>
+              <span className="text-sm font-medium">{t('auth.login.badge')}</span>
             </div>
-            
+
             <h2 className="text-4xl font-bold mb-4 leading-tight">
-              Manage Your Business<br />
-              <span className="text-primary-200">Like a Pro</span>
+              {t('auth.login.heroTitle1')}<br />
+              <span className="text-primary-200">{t('auth.login.heroTitle2')}</span>
             </h2>
-            
+
             <p className="text-lg text-white/80 max-w-md">
-              Streamline your product management, inventory tracking, and business operations with our powerful ERP system.
+              {t('auth.login.heroDescription')}
             </p>
           </div>
 
           {/* Features */}
           <div className="space-y-3">
             {features.map((feature, index) => (
-              <div 
+              <div
                 key={feature}
                 className="flex items-center gap-3 animate-slide-in-right"
                 style={{ animationDelay: `${800 + index * 100}ms` }}
@@ -312,11 +343,11 @@ export function Login({ onSwitchToSignup }: LoginProps) {
           {/* Stats */}
           <div className="mt-12 grid grid-cols-3 gap-6">
             {[
-              { value: '10K+', label: 'Active Users' },
-              { value: '500+', label: 'Companies' },
-              { value: '99.9%', label: 'Uptime' },
+              { value: t('auth.login.stat1Value'), label: t('auth.login.stat1Label') },
+              { value: t('auth.login.stat2Value'), label: t('auth.login.stat2Label') },
+              { value: t('auth.login.stat3Value'), label: t('auth.login.stat3Label') },
             ].map((stat, index) => (
-              <div 
+              <div
                 key={stat.label}
                 className="text-center animate-slide-in-up"
                 style={{ animationDelay: `${1200 + index * 100}ms` }}

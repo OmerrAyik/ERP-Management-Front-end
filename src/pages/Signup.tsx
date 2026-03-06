@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
-import { 
-  Eye, 
-  EyeOff, 
-  Mail, 
-  Lock, 
-  User, 
+import {
+  Eye,
+  EyeOff,
+  Mail,
+  Lock,
+  User,
   Building2,
   ArrowRight,
   ArrowLeft,
@@ -14,7 +15,8 @@ import {
   Sparkles,
   TrendingUp,
   Users,
-  Shield
+  Shield,
+  Globe
 } from 'lucide-react';
 
 interface SignupProps {
@@ -38,14 +40,15 @@ interface StepProps {
   setShowPassword: (show: boolean) => void;
   showConfirmPassword: boolean;
   setShowConfirmPassword: (show: boolean) => void;
+  t: (key: string) => string;
 }
 
-function PersonalInfoStep({ formData, setFormData, errors, focusedField, setFocusedField }: StepProps) {
+function PersonalInfoStep({ formData, setFormData, errors, focusedField, setFocusedField, t }: StepProps) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-foreground mb-1.5">First Name</label>
+          <label className="block text-sm font-medium text-foreground mb-1.5">{t('auth.signup.firstName')}</label>
           <div className={cn(
             "relative transition-all duration-300",
             focusedField === 'firstName' && "transform scale-[1.02]"
@@ -60,7 +63,7 @@ function PersonalInfoStep({ formData, setFormData, errors, focusedField, setFocu
               onChange={(e) => setFormData(prev => ({ ...prev, firstName: e.target.value }))}
               onFocus={() => setFocusedField('firstName')}
               onBlur={() => setFocusedField(null)}
-              placeholder="John"
+              placeholder={t('auth.signup.firstNamePlaceholder')}
               className={cn(
                 "w-full pl-12 pr-4 py-3.5 rounded-xl border bg-card text-foreground",
                 "focus:outline-none focus:ring-4 focus:ring-primary-500/15 focus:border-primary-500 transition-all",
@@ -72,7 +75,7 @@ function PersonalInfoStep({ formData, setFormData, errors, focusedField, setFocu
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-foreground mb-1.5">Last Name</label>
+          <label className="block text-sm font-medium text-foreground mb-1.5">{t('auth.signup.lastName')}</label>
           <div className={cn(
             "relative transition-all duration-300",
             focusedField === 'lastName' && "transform scale-[1.02]"
@@ -87,7 +90,7 @@ function PersonalInfoStep({ formData, setFormData, errors, focusedField, setFocu
               onChange={(e) => setFormData(prev => ({ ...prev, lastName: e.target.value }))}
               onFocus={() => setFocusedField('lastName')}
               onBlur={() => setFocusedField(null)}
-              placeholder="Doe"
+              placeholder={t('auth.signup.lastNamePlaceholder')}
               className={cn(
                 "w-full pl-12 pr-4 py-3.5 rounded-xl border bg-card text-foreground",
                 "focus:outline-none focus:ring-4 focus:ring-primary-500/15 focus:border-primary-500 transition-all",
@@ -100,7 +103,7 @@ function PersonalInfoStep({ formData, setFormData, errors, focusedField, setFocu
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-foreground mb-1.5">Email Address</label>
+        <label className="block text-sm font-medium text-foreground mb-1.5">{t('auth.signup.email')}</label>
         <div className={cn(
           "relative transition-all duration-300",
           focusedField === 'email' && "transform scale-[1.02]"
@@ -115,7 +118,7 @@ function PersonalInfoStep({ formData, setFormData, errors, focusedField, setFocu
             onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
             onFocus={() => setFocusedField('email')}
             onBlur={() => setFocusedField(null)}
-            placeholder="you@company.com"
+            placeholder={t('auth.signup.emailPlaceholder')}
             className={cn(
               "w-full pl-12 pr-4 py-3.5 rounded-xl border bg-card text-foreground",
               "focus:outline-none focus:ring-4 focus:ring-primary-500/15 focus:border-primary-500 transition-all",
@@ -129,11 +132,11 @@ function PersonalInfoStep({ formData, setFormData, errors, focusedField, setFocu
   );
 }
 
-function PasswordStep({ formData, setFormData, errors, focusedField, setFocusedField, showPassword, setShowPassword, showConfirmPassword, setShowConfirmPassword }: StepProps) {
+function PasswordStep({ formData, setFormData, errors, focusedField, setFocusedField, showPassword, setShowPassword, showConfirmPassword, setShowConfirmPassword, t }: StepProps) {
   return (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-foreground mb-1.5">Password</label>
+        <label className="block text-sm font-medium text-foreground mb-1.5">{t('auth.signup.password')}</label>
         <div className={cn(
           "relative transition-all duration-300",
           focusedField === 'password' && "transform scale-[1.02]"
@@ -164,11 +167,11 @@ function PasswordStep({ formData, setFormData, errors, focusedField, setFocusedF
           </button>
         </div>
         {errors.password && <p className="text-sm text-red-500 mt-1">{errors.password}</p>}
-        
+
         {/* Password Strength */}
         <div className="mt-2 flex gap-1">
           {[1, 2, 3, 4].map((i) => (
-            <div 
+            <div
               key={i}
               className={cn(
                 "h-1 flex-1 rounded-full transition-all duration-300",
@@ -178,12 +181,12 @@ function PasswordStep({ formData, setFormData, errors, focusedField, setFocusedF
           ))}
         </div>
         <p className="text-xs text-muted-foreground mt-1">
-          Use at least 8 characters with numbers and symbols
+          {t('auth.signup.passwordHint')}
         </p>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-foreground mb-1.5">Confirm Password</label>
+        <label className="block text-sm font-medium text-foreground mb-1.5">{t('auth.signup.confirmPassword')}</label>
         <div className={cn(
           "relative transition-all duration-300",
           focusedField === 'confirmPassword' && "transform scale-[1.02]"
@@ -219,7 +222,7 @@ function PasswordStep({ formData, setFormData, errors, focusedField, setFocusedF
   );
 }
 
-function CompanyStep({ formData, setFormData, errors, focusedField, setFocusedField }: StepProps) {
+function CompanyStep({ formData, setFormData, errors, focusedField, setFocusedField, t }: StepProps) {
   return (
     <div className="space-y-4">
       <div className="p-4 rounded-xl bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800">
@@ -228,14 +231,14 @@ function CompanyStep({ formData, setFormData, errors, focusedField, setFocusedFi
             <Building2 className="w-5 h-5 text-primary-600 dark:text-primary-400" />
           </div>
           <div>
-            <p className="font-medium text-foreground">Company Information</p>
-            <p className="text-sm text-muted-foreground">Enter your company details</p>
+            <p className="font-medium text-foreground">{t('auth.signup.companyInfo')}</p>
+            <p className="text-sm text-muted-foreground">{t('auth.signup.companyInfoDesc')}</p>
           </div>
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-foreground mb-1.5">Company Name *</label>
+        <label className="block text-sm font-medium text-foreground mb-1.5">{t('auth.signup.companyName')} *</label>
         <div className={cn(
           "relative transition-all duration-300",
           focusedField === 'companyName' && "transform scale-[1.02]"
@@ -250,7 +253,7 @@ function CompanyStep({ formData, setFormData, errors, focusedField, setFocusedFi
             onChange={(e) => setFormData(prev => ({ ...prev, companyName: e.target.value }))}
             onFocus={() => setFocusedField('companyName')}
             onBlur={() => setFocusedField(null)}
-            placeholder="Acme Corporation"
+            placeholder={t('auth.signup.companyNamePlaceholder')}
             className={cn(
               "w-full pl-12 pr-4 py-3.5 rounded-xl border bg-card text-foreground",
               "focus:outline-none focus:ring-4 focus:ring-primary-500/15 focus:border-primary-500 transition-all",
@@ -263,7 +266,7 @@ function CompanyStep({ formData, setFormData, errors, focusedField, setFocusedFi
 
       <div className="p-4 rounded-xl bg-muted/50 border border-border">
         <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">Note:</span> You'll be registered as the company owner with full admin access to manage products, users, and settings.
+          <span className="font-medium text-foreground">Note:</span> {t('auth.signup.companyAdminNote')}
         </p>
       </div>
     </div>
@@ -272,6 +275,7 @@ function CompanyStep({ formData, setFormData, errors, focusedField, setFocusedFi
 
 export function Signup({ onSwitchToLogin }: SignupProps) {
   const { signup, isLoading } = useAuth();
+  const { t, i18n } = useTranslation();
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     firstName: '',
@@ -286,40 +290,47 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
+  const currentLang = i18n.language;
+
+  const toggleLanguage = () => {
+    const newLang = currentLang === 'tr' ? 'en' : 'tr';
+    i18n.changeLanguage(newLang);
+  };
+
   const steps = [
-    { number: 1, title: 'Personal Info', component: PersonalInfoStep },
-    { number: 2, title: 'Security', component: PasswordStep },
-    { number: 3, title: 'Company', component: CompanyStep },
+    { number: 1, title: t('auth.signup.step1'), component: PersonalInfoStep },
+    { number: 2, title: t('auth.signup.step2'), component: PasswordStep },
+    { number: 3, title: t('auth.signup.step3'), component: CompanyStep },
   ];
 
   const validateStep = () => {
     const newErrors: Record<string, string> = {};
-    
+
     if (step === 1) {
-      if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';
-      if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required';
+      if (!formData.firstName.trim()) newErrors.firstName = t('auth.signup.firstNameRequired');
+      if (!formData.lastName.trim()) newErrors.lastName = t('auth.signup.lastNameRequired');
       if (!formData.email.trim()) {
-        newErrors.email = 'Email is required';
+        newErrors.email = t('auth.signup.emailRequired');
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-        newErrors.email = 'Please enter a valid email';
+        newErrors.email = t('auth.signup.emailInvalid');
       }
     }
-    
+
     if (step === 2) {
       if (!formData.password) {
-        newErrors.password = 'Password is required';
+        newErrors.password = t('auth.signup.passwordRequired');
       } else if (formData.password.length < 8) {
-        newErrors.password = 'Password must be at least 8 characters';
+        newErrors.password = t('auth.signup.passwordLength');
       }
       if (formData.password !== formData.confirmPassword) {
-        newErrors.confirmPassword = 'Passwords do not match';
+        newErrors.confirmPassword = t('auth.signup.passwordMismatch');
       }
     }
-    
+
     if (step === 3) {
-      if (!formData.companyName.trim()) newErrors.companyName = 'Company name is required';
+      if (!formData.companyName.trim()) newErrors.companyName = t('auth.signup.companyRequired');
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -356,9 +367,9 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
   const CurrentStepComponent = steps[step - 1].component;
 
   const benefits = [
-    { icon: TrendingUp, title: 'Grow Faster', desc: 'Scale your business efficiently' },
-    { icon: Users, title: 'Team Collaboration', desc: 'Work together seamlessly' },
-    { icon: Shield, title: 'Secure & Reliable', desc: 'Enterprise-grade security' },
+    { icon: TrendingUp, title: t('auth.signup.benefit1Title'), desc: t('auth.signup.benefit1Desc') },
+    { icon: Users, title: t('auth.signup.benefit2Title'), desc: t('auth.signup.benefit2Desc') },
+    { icon: Shield, title: t('auth.signup.benefit3Title'), desc: t('auth.signup.benefit3Desc') },
   ];
 
   return (
@@ -366,24 +377,45 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
       {/* Left Side - Form */}
       <div className="w-full lg:w-1/2 flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-12 bg-background">
         <div className="max-w-md w-full mx-auto">
-          {/* Logo */}
-          <div className="flex items-center gap-3 mb-6 animate-slide-in-up">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center shadow-lg shadow-primary-500/25">
-              <Building2 className="w-6 h-6 text-white" />
+          {/* Top Bar: Logo + Language Toggle */}
+          <div className="flex items-center justify-between mb-6 animate-slide-in-up">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center shadow-lg shadow-primary-500/25">
+                <Building2 className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-foreground">{t('app.name')}</h1>
+                <p className="text-sm text-muted-foreground">{t('app.subtitle')}</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">ERP System</h1>
-              <p className="text-sm text-muted-foreground">Product Management</p>
-            </div>
+
+            {/* Language Toggle */}
+            <button
+              onClick={toggleLanguage}
+              className={cn(
+                "flex items-center gap-2 px-3 py-2 rounded-xl",
+                "border border-border bg-card hover:bg-muted",
+                "text-sm font-medium text-foreground",
+                "transition-all duration-300 hover:shadow-md",
+                "animate-slide-in-up"
+              )}
+              style={{ animationDelay: '50ms' }}
+              title={t('language.select')}
+            >
+              <Globe className="w-4 h-4 text-primary-500" />
+              <span className="font-semibold">{currentLang === 'tr' ? 'TR' : 'EN'}</span>
+              <span className="text-muted-foreground">|</span>
+              <span className="text-muted-foreground hover:text-foreground">{currentLang === 'tr' ? 'EN' : 'TR'}</span>
+            </button>
           </div>
 
           {/* Welcome */}
           <div className="mb-6 animate-slide-in-up" style={{ animationDelay: '100ms' }}>
             <h2 className="text-3xl font-bold text-foreground mb-2">
-              Create Account
+              {t('auth.signup.title')}
             </h2>
             <p className="text-muted-foreground">
-              Start your 14-day free trial. No credit card required.
+              {t('auth.signup.subtitle')}
             </p>
           </div>
 
@@ -393,8 +425,8 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
               <div key={s.number} className="flex items-center">
                 <div className={cn(
                   "w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300",
-                  step >= s.number 
-                    ? "bg-primary-600 text-white" 
+                  step >= s.number
+                    ? "bg-primary-600 text-white"
                     : "bg-muted text-muted-foreground"
                 )}>
                   {step > s.number ? <CheckCircle2 className="w-4 h-4" /> : s.number}
@@ -428,6 +460,7 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
                 setShowPassword={setShowPassword}
                 showConfirmPassword={showConfirmPassword}
                 setShowConfirmPassword={setShowConfirmPassword}
+                t={t}
               />
             </div>
 
@@ -447,17 +480,17 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
                   className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl border border-border bg-card text-foreground font-semibold hover:bg-muted transition-all"
                 >
                   <ArrowLeft className="w-5 h-5" />
-                  Back
+                  {t('auth.signup.back')}
                 </button>
               )}
-              
+
               {step < 3 ? (
                 <button
                   type="button"
                   onClick={handleNext}
                   className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold shadow-lg shadow-primary-500/25 hover:shadow-xl transition-all"
                 >
-                  Continue
+                  {t('auth.signup.continue')}
                   <ArrowRight className="w-5 h-5" />
                 </button>
               ) : (
@@ -475,7 +508,7 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   ) : (
                     <>
-                      Create Account
+                      {t('auth.signup.createAccount')}
                       <Sparkles className="w-5 h-5" />
                     </>
                   )}
@@ -486,12 +519,12 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
 
           {/* Login Link */}
           <p className="mt-8 text-center text-muted-foreground animate-slide-in-up" style={{ animationDelay: '500ms' }}>
-            Already have an account?{' '}
+            {t('auth.signup.hasAccount')}{' '}
             <button
               onClick={onSwitchToLogin}
               className="text-primary-600 hover:text-primary-700 font-semibold transition-colors"
             >
-              Sign in
+              {t('auth.signup.signIn')}
             </button>
           </p>
         </div>
@@ -500,7 +533,7 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
       {/* Right Side - Visual */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-purple-600 via-primary-700 to-blue-800" />
-        
+
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-white/10 blur-3xl animate-pulse" />
           <div className="absolute top-1/3 -right-20 w-60 h-60 rounded-full bg-purple-500/20 blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
@@ -510,21 +543,21 @@ export function Signup({ onSwitchToLogin }: SignupProps) {
         <div className="relative z-10 flex flex-col justify-center px-16 py-12 text-white">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8 w-fit">
             <Sparkles className="w-4 h-4" />
-            <span className="text-sm font-medium">Free 14-day trial</span>
+            <span className="text-sm font-medium">{t('auth.signup.badge')}</span>
           </div>
 
           <h2 className="text-4xl font-bold mb-4 leading-tight">
-            Start Your Journey<br />
-            <span className="text-primary-200">Today</span>
+            {t('auth.signup.heroTitle1')}<br />
+            <span className="text-primary-200">{t('auth.signup.heroTitle2')}</span>
           </h2>
-          
+
           <p className="text-lg text-white/80 max-w-md mb-12">
-            Join thousands of companies already using our ERP system to streamline their operations.
+            {t('auth.signup.heroDescription')}
           </p>
 
           <div className="space-y-4">
             {benefits.map((benefit, index) => (
-              <div 
+              <div
                 key={benefit.title}
                 className="flex items-center gap-4 p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 animate-slide-in-right"
                 style={{ animationDelay: `${600 + index * 100}ms` }}

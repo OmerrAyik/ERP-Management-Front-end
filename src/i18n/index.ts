@@ -14,7 +14,8 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'en',
+    lng: 'tr',
+    fallbackLng: 'tr',
     interpolation: {
       escapeValue: false,
     },
